@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goo Promotions — GoHighLevel Pitch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --text:#1d1d1f;         /* Apple text */
+      --muted:#6e6e73;        /* Apple gray */
+      --bg:#ffffff;
+      /* Blue→Purple gradient system (Goo style) */
+      --g1:#4F46E5;           /* indigo-600 */
+      --g2:#7C3AED;           /* violet-600 */
+      --g3:#60A5FA;           /* blue-400 */
+      --g4:#A78BFA;           /* violet-300 */
+      --g5:#6366F1;           /* indigo-500 */
+      --card:#ffffff;
+      --radius:22px;
+      --ring: rgba(79,70,229,.18);
+      --cta:#0071E3;          /* Apple blue */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, -apple-system, "SF Pro Display", "SF Pro Text", system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    .container{max-width:1120px;margin:0 auto;padding:72px 20px}
+    section{padding:72px 0}
+    /* Sticky minimal nav */
+    .nav{position:sticky;top:0;z-index:30;backdrop-filter:saturate(180%) blur(10px);background:rgba(255,255,255,.66);border-bottom:1px solid #eee}
+    .nav-inner{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.02em}
+    .badge{height:28px;width:28px;border-radius:10px;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center;color:#fff;font-size:.65rem}
+    .links{display:none;gap:16px}
+    @media(min-width:860px){.links{display:flex}}
+    a{color:inherit;text-decoration:none}
+    /* CTA button — exact vibe */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 22px;border-radius:999px;font-weight:700;
+      color:#fff;background:#0071E3;
+      box-shadow:0 0 0 0 rgba(0,113,227,0), 0 6px 18px rgba(0,113,227,.22);
+      transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+      animation:pulseStrong 2.2s cubic-bezier(.4,0,.6,1) infinite;
+    }
+    .btn:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 10px 26px rgba(0,113,227,.28)}
+    .btn.ghost{background:#fff;color:var(--text);border:1px solid #eaeaea;animation:none}
+    /* Animated gradient headings */
+    .g-head{
+      font-weight:800; line-height:1.06; letter-spacing:-.02em; margin:0;
+      background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g5),var(--g1));
+      background-size:400% 400%;
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+      animation:gradientShift 12s ease-in-out infinite alternate;
+    }
+    h1.g-head{font-size:clamp(2.6rem,6vw,4.4rem)}
+    h2.g-head{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+    .lede{color:var(--muted);font-size:1.15rem;margin-top:14px}
+    .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.06),transparent);margin:28px 0}
+    /* Gradient-border highlight cards */
+    .highlight{position:relative;border-radius:var(--radius);padding:22px;background:var(--card);transition:transform .25s ease, box-shadow .25s ease}
+    .highlight::before{
+      content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+      background:linear-gradient(135deg,var(--g1),var(--g2),var(--g3));
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    }
+    .highlight:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.08)}
+    /* Grid helpers */
+    .grid{display:grid;gap:18px}
+    @media(min-width:860px){.cols-2{grid-template-columns:1fr 1fr}.cols-3{grid-template-columns:repeat(3,1fr)}.cols-4{grid-template-columns:repeat(4,1fr)}}
+    /* Stats counters */
+    .stat{background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.06)}
+    .stat .num{font-size:2.4rem;font-weight:800;letter-spacing:-.02em}
+    .stat .label{color:var(--muted);font-size:.95rem;margin-top:6px}
+    /* Feature rows */
+    .feat{display:grid;gap:22px;align-items:center}
+    @media(min-width:860px){.feat{grid-template-columns:1.1fr .9fr} .feat.rev{grid-template-columns:.9fr 1.1fr} .feat.rev>*:first-child{order:2}}
+    .mock{height:280px;border-radius:24px;background:radial-gradient(120% 140% at 20% 30%, rgba(99,102,241,.08), transparent 50%), #fff;border:1px solid #eee;box-shadow:0 28px 60px rgba(99,102,241,.12);position:relative;overflow:hidden}
+    .spark{position:absolute;inset:auto auto 18px 18px;width:48px;height:48px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g3));filter:blur(2px);animation:iconPulse 3s ease-in-out infinite}
+    /* Pricing table */
+    .pricing{display:grid;gap:18px}
+    @media(min-width:860px){.pricing{grid-template-columns:repeat(3,1fr)}}
+    .price{position:relative;border-radius:22px;background:#fff;padding:24px;box-shadow:0 18px 38px rgba(0,0,0,.06)}
+    .price .t{letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-size:.8rem}
+    .price .v{font-size:2rem;font-weight:800;margin-top:6px}
+    /* Animations */
+    @keyframes gradientShift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+    @keyframes pulseStrong{0%,100%{transform:scale(1);box-shadow:rgba(0,113,227,.6) 0 0 15px 5px}50%{transform:scale(1.04);box-shadow:rgba(0,113,227,.8) 0 0 25px 10px}}
+    @keyframes iconPulse{0%,100%{transform:scale(1);filter:drop-shadow(rgba(255,255,255,.7) 0 0 8px)}50%{transform:scale(1.1);filter:drop-shadow(rgba(255,255,255,1) 0 0 16px)}}
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand"><div class="badge">GOO</div> Goo Promotions</div>
+      <div class="links">
+        <a href="#reviews">Reviews</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#callbacks">Call‑Back</a>
+        <a href="#chat">Web Chat</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <a class="btn" href="#cta">Get in Touch</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero">
+      <div class="container">
+        <h1 class="g-head">Transform Your Business<br/>Into a Lead‑Generating Machine</h1>
+        <p class="lede">Your growth, fully automated with GoHighLevel — review engine, SMS + email flows, missed‑call text‑back, chat, pipelines, and more.</p>
+        <div class="rule"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="#cta">Get in Touch</a>
+          <a class="btn ghost" href="#features">See How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container feat">
+        <div>
+          <h2 class="g-head">Skyrocket Your Google Reviews</h2>
+          <p class="lede">Automatically request reviews by SMS/email after visits or jobs. Route unhappy feedback to your inbox, publish happy customers to Google.</p>
+          <div class="grid cols-2" style="margin-top:18px">
+            <div class="highlight">
+              <strong>Auto‑send requests</strong><br/>
+              Triggers after calls, forms, or appointments — fully hands‑off.
+            </div>
+            <div class="highlight">
+              <strong>Smart filtering</strong><br/>
+              Detect negative sentiment and intercept before it hits public view.
+            </div>
+          </div>
+          <div class="grid cols-3" style="margin-top:18px">
+            <div class="stat"><div class="num" data-min="0" data-max="4.9" data-decimals="1" data-duration="1800">0</div><div class="label">Avg. Rating</div></div>
+            <div class="stat"><div class="num" data-min="0" data-max="300" data-duration="1800">0</div><div class="label">New Reviews / mo</div></div>
+            <div class="stat"><div class="num" data-min="0" data-max="98" data-duration="1800">0</div><div class="label">Delivery Rate %</div></div>
+          </div>
+        </div>
+        <div class="mock">
+          <div class="spark"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaigns -->
+    <section id="campaigns">
+      <div class="container feat rev">
+        <div>
+          <h2 class="g-head">Automated SMS + Email Campaigns</h2>
+          <p class="lede">Prebuilt nurture flows, seasonal promos, and reactivation campaigns — personalized with names, service history, and offers.</p>
+          <div class="grid cols-2" style="margin-top:18px">
+            <div class="highlight">
+              <strong>Segmentation</strong><br/> Tag by service, spend, or city for laser‑focused sends.
+            </div>
+            <div class="highlight">
+              <strong>2‑way Inbox</strong><br/> Reply in one place across SMS, email, IG, FB, and web chat.
+            </div>
+          </div>
+        </div>
+        <div class="mock">
+          <div class="spark"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Missed Call Text‑Back -->
+    <section id="callbacks">
+      <div class="container feat">
+        <div>
+          <h2 class="g-head">Missed Call? Instant Text‑Back</h2>
+          <p class="lede">Never lose a lead again. If you miss a call, your system auto‑texts back with a booking link and quick replies.</p>
+          <div class="grid cols-3" style="margin-top:18px">
+            <div class="stat"><div class="num" data-min="0" data-max="73" data-duration="1600">0</div><div class="label">Leads Recovered %</div></div>
+            <div class="stat"><div class="num" data-min="0" data-max="15" data-duration="1600">0</div><div class="label">Sec. to First Reply</div></div>
+            <div class="stat"><div class="num" data-min="0" data-max="30" data-duration="1600">0</div><div class="label">More Bookings %</div></div>
+          </div>
+        </div>
+        <div class="mock">
+          <div class="spark"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Chat -->
+    <section id="chat">
+      <div class="container feat rev">
+        <div>
+          <h2 class="g-head">Smart Web Chat Widget</h2>
+          <p class="lede">Turn visitors into conversations. Capture name, phone, and intent — then continue by SMS.</p>
+          <div class="grid cols-2" style="margin-top:18px">
+            <div class="highlight"><strong>Lead capture</strong><br/> Form + chat in one frictionless widget.</div>
+            <div class="highlight"><strong>After‑hours</strong><br/> Autoresponses route to SMS so you keep the thread.</div>
+          </div>
+        </div>
+        <div class="mock">
+          <div class="spark"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pipelines / Calendars / Reputation -->
+    <section id="features">
+      <div class="container">
+        <h2 class="g-head">Everything Your Team Actually Uses</h2>
+        <p class="lede">Move leads to wins with Calendars, Pipelines, Forms, Funnels, AI agent, and one clean Inbox.</p>
+        <div class="grid cols-3" style="margin-top:22px">
+          <div class="highlight"><strong>Calendars</strong><br/> Round‑robin & no‑overlap bookings with reminders.</div>
+          <div class="highlight"><strong>Pipelines</strong><br/> Drag‑and‑drop stages with revenue forecasts.</div>
+          <div class="highlight"><strong>Reputation</strong><br/> Auto‑request + showcase reviews and testimonials.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <h2 class="g-head">Your Ecosystem At a Glance</h2>
+        <div class="pricing" style="margin-top:18px">
+          <div class="price">
+            <div class="t">GHL Platform</div>
+            <div class="v">$97<span style="font-size:1rem;color:var(--muted)">/mo</span></div>
+            <p class="lede">Core CRM, funnels, chat, calendars</p>
+          </div>
+          <div class="price">
+            <div class="t">Automation Suite</div>
+            <div class="v">$300<span style="font-size:1rem;color:var(--muted)">/mo</span></div>
+            <p class="lede">Done‑for‑you flows, templates, and optimization</p>
+          </div>
+          <div class="price">
+            <div class="t">Website + App (opt.)</div>
+            <div class="v">$750 + $2,500</div>
+            <p class="lede">Apple‑clean site + branded mobile app</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+      <div class="container" style="text-align:center">
+        <h2 class="g-head">Let’s Build Your Growth Engine</h2>
+        <p class="lede">Approve today — launch in 48 hours with Goo Promotions.</p>
+        <div style="margin-top:16px"><a class="btn" href="#">Get in Touch</a></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Intersection observer for counters
+    const onView = (els, cb, options={rootMargin: "0px 0px -10% 0px", threshold: 0.15}) => {
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ cb(e.target); io.unobserve(e.target); } });
+      }, options);
+      els.forEach(el => io.observe(el));
+    };
+
+    // Count-up animation (supports decimals)
+    function animateNumber(el){
+      const min = parseFloat(el.dataset.min ?? '0');
+      const max = parseFloat(el.dataset.max ?? '100');
+      const duration = parseInt(el.dataset.duration ?? '1800', 10);
+      const decimals = parseInt(el.dataset.decimals ?? '0', 10);
+      const start = performance.now();
+      function tick(t){
+        const p = Math.min((t - start)/duration, 1);
+        const val = min + (max - min) * p;
+        el.textContent = val.toFixed(decimals);
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const nums = Array.from(document.querySelectorAll('.stat .num'));
+      onView(nums, animateNumber);
+    });
+  </script>
+</body>
+</html>
